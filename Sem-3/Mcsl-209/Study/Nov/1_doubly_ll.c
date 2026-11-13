@@ -1,82 +1,82 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <malloc.h>
 
 struct node
 {
     int info;
-    struct node *next;
+    struct node *prev, *next;
 } *start;
 
-void create_list(int);
-void display_list();
+void create_doubly_list(int);
+void display_doubly_list();
 void insert_at_beg(int);
 void insert_at_end(int);
 
 void main()
 {
     int choice, val;
-
     start = NULL;
     while (1)
     {
-        printf("1. to create list \n");
-        printf("2. to display list \n");
-        printf("3. to exit \n");
-        printf("4. to insert at begining \n");
-        printf("5. to insert at end \n");
+        printf("1. to create doubly linked list \n");
+        printf("2. to display doubly linked list \n");
+        printf("3. to insert at beginning \n");
+        printf("4. to insert at end \n");
+        printf("5. to exit \n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
-
         switch (choice)
         {
         case 1:
             printf("Enter the value to be inserted: ");
             scanf("%d", &val);
-            create_list(val);
+            create_doubly_list(val);
             break;
         case 2:
-            display_list();
+            display_doubly_list();
             break;
         case 3:
-            exit(1);
-            break;
-        case 4:
             printf("Enter the value to be inserted: ");
             scanf("%d", &val);
             insert_at_beg(val);
             break;
-        case 5:
+        case 4:
             printf("Enter the value to be inserted: ");
             scanf("%d", &val);
             insert_at_end(val);
             break;
+        case 5:
+            exit(0);
         default:
-            printf("Wrong input choice \n");
-            break;
+            printf("Invalid choice!\n");
         }
     }
-} // end of main
+}
 
-void create_list(int m)
+void create_doubly_list(int val)
 {
     struct node *nn, *p;
     nn = (struct node *)malloc(sizeof(struct node));
-    nn->info = m;
+    nn->info = val;
+    nn->prev = NULL;
     nn->next = NULL;
-
     if (start == NULL)
+    {
         start = nn;
+    }
     else
     {
         p = start;
         while (p->next != NULL)
+        {
             p = p->next;
+        }
         p->next = nn;
+        nn->prev = p;
     }
-} // end of create
+}
 
-void display_list()
+void display_doubly_list()
 {
     struct node *p;
     if (start == NULL)
@@ -92,15 +92,15 @@ void display_list()
             p = p->next;
         }
     }
-
     printf("\n");
-} // end of display
+}
 
-void insert_at_beg(int b)
+void insert_at_beg(int val)
 {
-    struct node *nn, *p, *q;
+    struct node *nn, *p;
     nn = (struct node *)malloc(sizeof(struct node));
-    nn->info = b;
+    nn->prev = NULL;
+    nn->info = val;
     nn->next = NULL;
 
     if (start == NULL)
@@ -111,25 +111,31 @@ void insert_at_beg(int b)
     {
         p = start;
         nn->next = p;
+        p->prev = nn;
         start = nn;
     }
 }
 
-void insert_at_end(int e)
+void insert_at_end(int val)
 {
     struct node *nn, *p;
     nn = (struct node *)malloc(sizeof(struct node));
-    nn->info = e;
+    nn->info = val;
+    nn->prev = NULL;
     nn->next = NULL;
 
     if (start == NULL)
+    {
         start = nn;
+    }
     else
     {
         p = start;
         while (p->next != NULL)
+        {
             p = p->next;
+        }
         p->next = nn;
+        nn->prev = p;
     }
 }
-
