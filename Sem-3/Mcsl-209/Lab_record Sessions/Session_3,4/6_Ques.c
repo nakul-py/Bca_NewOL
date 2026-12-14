@@ -1,4 +1,4 @@
-// Question 2
+// Question 6
 
 // Write a program in ‘C’ language to multiply two sparse matrices.
 
