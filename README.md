@@ -1,6 +1,19 @@
-> [!NOTE]
-> **Personal Academic Repository**
-> This repository contains coursework, lab programs, and learning materials created for personal academic purposes.
+# BCA NewOL
+
+This repository contains coursework, lab programs, and learning materials created for personal academic purposes.
+
+## Coursework
+
+### Semester 2
+
+- [Semester 2 coursework](Sem-2/)
+
+### Semester 3
+
+- [BCSL-135 coursework](Sem-3/Bcsl-135/)
+- [MCSL-209 lab record questions and solutions](Sem-3/Mcsl-209/README.md)
+
+## Using this repository
 
 > [!TIP]
 > **Use for Learning**
@@ -12,7 +25,7 @@
 
 > [!WARNING]
 > **Verify Before Use**
-> Code examples may be specific to a particular assignment, compiler. Test, Compile and understand the code before using it in your own side.
+> Code examples may depend on a particular assignment or compiler. Read, compile, and test the programs before using them in your own work.
 
 > [!CAUTION]
 > **Personal Work — Do Not Misrepresent**
